@@ -1,0 +1,31 @@
+{
+  "name": "DEUDORES_DEMO",
+  "version": "1.0.0",
+  "dependencies": {
+    "@cap-js/hana": "^2",
+    "@sap/cds": "^9",
+    "@sap/hana-client": "^2.28.20"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2.4",
+    "cds-plugin-ui5": "^0.17.1"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-deudores-app": "cds watch --open com.demo.deudoresapp/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "[production]": {
+        "db": "hana"
+      }
+    }
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/deudores-app"
+  ]
+}

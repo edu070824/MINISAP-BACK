@@ -1,0 +1,169 @@
+{
+  "_version": "1.85.0",
+  "sap.app": {
+    "id": "com.demo.deudoresapp",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.25.0",
+      "toolsId": "975abc55-d104-441e-84b5-2d3a31791590"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/deudores/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.148.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.demo.deudoresapp.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "DeudoresResumenList",
+          "target": "DeudoresResumenList"
+        },
+        {
+          "pattern": "DeudoresResumen({key}):?query:",
+          "name": "DeudoresResumenObjectPage",
+          "target": "DeudoresResumenObjectPage"
+        },
+        {
+          "pattern": "DeudoresResumen({key})/movimientos({key2}):?query:",
+          "name": "DeudoresMovObjectPage",
+          "target": "DeudoresMovObjectPage"
+        }
+      ],
+      "targets": {
+        "DeudoresResumenList": {
+          "type": "Component",
+          "id": "DeudoresResumenList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/DeudoresResumen",
+              "variantManagement": "Page",
+              "navigation": {
+                "DeudoresResumen": {
+                  "detail": {
+                    "route": "DeudoresResumenObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "DeudoresResumenObjectPage": {
+          "type": "Component",
+          "id": "DeudoresResumenObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/DeudoresResumen",
+              "navigation": {
+                "movimientos": {
+                  "detail": {
+                    "route": "DeudoresMovObjectPage"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "DeudoresMovObjectPage": {
+          "type": "Component",
+          "id": "DeudoresMovObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/DeudoresResumen/movimientos"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  },
+  "sap.fe": {
+    "app": {
+      "enableLazyLoading": true
+    }
+  }
+}
